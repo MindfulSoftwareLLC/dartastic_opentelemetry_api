@@ -424,9 +424,8 @@ class AnyValueBytes extends AnyValue {
   /// The list is read-only. Dart code that tries to change it, for example
   /// `value[0] = 1`, gets an [UnsupportedError].
   ///
-  /// On web, JavaScript interop code could still change the bytes, because the
-  /// read-only check exists only in Dart. Changing the value on the web is undefined 
-  /// and likely erronrous. 
+  /// On the web, JavaScript interop can bypass Dart's read-only checks.
+  /// Do not mutate this view through interop.
   Uint8List get value => _bytes;
 
   /// Creates an immutable copy of [value].

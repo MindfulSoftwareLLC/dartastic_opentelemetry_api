@@ -256,7 +256,7 @@ void main() {
             throwsUnsupportedError);
       });
 
-      test('mutating byte copies preserves JSON, equality and hashing', () {
+      test('bytes are copied in and read-only out', () {
         final source = Uint8List.fromList([104, 105]);
         final value = AnyValueBytes(source);
         final equalValue = AnyValueBytes(source);
@@ -264,6 +264,8 @@ void main() {
         final values = {value};
 
         source[0] = 0;
+        expect(identical(value.value, value.value), isTrue);
+        expect(identical(value.value, value.toObject()), isTrue);
         expect(() => value.value[0] = 0, throwsUnsupportedError);
         expect(() => (value.toObject() as Uint8List)[1] = 0,
             throwsUnsupportedError);
