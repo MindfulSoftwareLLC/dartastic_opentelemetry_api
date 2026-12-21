@@ -420,11 +420,18 @@ class AnyValueMap extends AnyValue {
 class AnyValueBytes extends AnyValue {
   final Uint8List _bytes;
 
-  /// A copy of the bytes. Changes to it do not affect this value.
-  Uint8List get value => Uint8List.fromList(_bytes);
+  /// The bytes, as an unmodifiable view.
+  /// The list is read-only. Dart code that tries to change it, for example
+  /// `value[0] = 1`, gets an [UnsupportedError].
+  ///
+  /// On web, JavaScript interop code could still change the bytes, because the
+  /// read-only check exists only in Dart. Changing the value on the web is undefined 
+  /// and likely erronrous. 
+  Uint8List get value => _bytes;
 
   /// Creates an immutable copy of [value].
-  AnyValueBytes(Uint8List value) : _bytes = Uint8List.fromList(value);
+  AnyValueBytes(Uint8List value)
+      : _bytes = Uint8List.fromList(value).asUnmodifiableView();
 
   // Deep hashing walks the whole payload, which for bytes may be large, and
   // this value is immutable, so compute it once on first use.

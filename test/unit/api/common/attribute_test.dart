@@ -264,8 +264,9 @@ void main() {
         final values = {value};
 
         source[0] = 0;
-        value.value[0] = 0;
-        (value.toObject() as Uint8List)[1] = 0;
+        expect(() => value.value[0] = 0, throwsUnsupportedError);
+        expect(() => (value.toObject() as Uint8List)[1] = 0,
+            throwsUnsupportedError);
 
         expect(value.value, [104, 105]);
         expect(value.toJson(), 'aGk=');

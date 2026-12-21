@@ -41,7 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and other objects via guarded `toString()`. Collection cycles and
   containers past the 128-level safety guard yield `AnyValueNull` and report
   via `OTelErrorHandling`. `AnyValue.fromBytes()` takes a `Uint8List` and
-  stores a private copy. `value` and `toObject()` return fresh `Uint8List` copies
+  stores a private copy. `value` and `toObject()` return an unmodifiable view
   ([#148](https://github.com/MindfulSoftwareLLC/dartastic_opentelemetry_api/pull/148)).
   Typed `Attributes` getters return null quietly for `AnyValueNull`
   ([#123](https://github.com/MindfulSoftwareLLC/dartastic_opentelemetry_api/pull/123)).
