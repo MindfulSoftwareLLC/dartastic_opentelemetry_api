@@ -421,6 +421,7 @@ class AnyValueBytes extends AnyValue {
   final Uint8List _bytes;
 
   /// The bytes, as an unmodifiable view.
+  ///
   /// The list is read-only. Dart code that tries to change it, for example
   /// `value[0] = 1`, gets an [UnsupportedError].
   ///
